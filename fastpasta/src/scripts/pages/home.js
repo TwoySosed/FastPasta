@@ -129,6 +129,7 @@ function renderNotes(notes) {
 function createEditorInstance(container, initialContent = "") {
     return new Editor({
         plugins: [codeSyntaxHighlight, colorSyntax],
+        usageStatistics: false,
         el: container,
         height: "100%",
         theme: document.body.classList.contains("light-theme") ? "light" : "dark",
