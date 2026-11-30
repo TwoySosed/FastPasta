@@ -29,13 +29,13 @@
 - HTML/CSS/JS
 - Tauri
 
-## Лицензия
-
-Исходный код FastPasta распространяется по GNU GPL v3. Тексты лицензии проекта и уведомлений о сторонних компонентах находятся в [`LICENSE`](./LICENSE) и [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md).
-
 Снимки этапа разработки по настоящее время:
 <p>
   <img src="fastpasta/src/assets/short-time_assets/screen 1.png" width="600" alt="screen 1">
   <img src="fastpasta/src/assets/short-time_assets/screen 2.png" width="600" alt="screen 2">
   <img src="fastpasta/src/assets/short-time_assets/screen 3.png" width="600" alt="screen 3">
 </p>
+
+## Лицензия
+
+Исходный код FastPasta распространяется по GNU GPL v3. Тексты лицензии проекта и уведомлений о сторонних компонентах находятся в [`LICENSE`](./LICENSE) и [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md).
