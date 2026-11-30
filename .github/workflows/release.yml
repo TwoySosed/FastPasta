@@ -17,6 +17,11 @@ jobs:
             name: Windows
           - platform: macos-latest
             name: macOS
+          # Intel-маки: собираем кросс-компиляцией на ARM-раннере
+          - platform: macos-latest
+            name: macOS-Intel
+            rust_targets: x86_64-app-darwin
+            args: --target x86_64-app-darwin
     runs-on: ${{ matrix.platform }}
     steps:
       - name: Checkout
@@ -27,6 +32,8 @@ jobs:
           node-version: lts/*
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.rust_targets }}
       - name: Install Linux dependencies
         if: matrix.platform == 'ubuntu-22.04'
         run: |
@@ -50,3 +57,4 @@ jobs:
           releaseName: 'FastPasta ${{ github.ref_name }}'
           releaseDraft: false
           prerelease: true
+          args: ${{ matrix.args }}
