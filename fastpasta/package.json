@@ -2,6 +2,8 @@
   "name": "fastpasta",
   "private": true,
   "version": "1.0.0-1",
+  "description": "A cross-platform desktop app for notes, code snippets, ideas, and tasks.",
+  "license": "GPL-3.0-only",
   "type": "module",
   "scripts": {
     "build:frontend": "node build-frontend.js",

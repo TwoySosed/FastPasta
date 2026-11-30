@@ -1,8 +1,9 @@
 [package]
 name = "fastpasta"
 version = "1.0.0-1"
-description = "A Tauri App"
-authors = ["you"]
+description = "A cross-platform desktop app for notes, code snippets, ideas, and tasks."
+license = "GPL-3.0-only"
+repository = "https://github.com/TwoySosed/FastPasta"
 edition = "2024"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
