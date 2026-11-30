@@ -1,6 +1,11 @@
 import { tags } from "../modules/utils.js";
 import { getNotes, addNote, deleteNote, editNote } from "../modules/notes.js";
 import { confirmDialog } from "../modules/dialogs.js";
+import codeSyntaxHighlight from "@toast-ui/editor-plugin-code-syntax-highlight/dist/toastui-editor-plugin-code-syntax-highlight-all.js";
+import colorSyntax from "@toast-ui/editor-plugin-color-syntax";
+import Prism from "prismjs";
+import "prismjs/components/prism-python.js";
+import Editor from "@toast-ui/editor";
 
 function getTagById(tagId) {
     return tags.find(function (tag) {
@@ -35,11 +40,12 @@ function renderNoteCard(note) {
     const title = document.createElement("h3");
     title.textContent = note.title;
 
-    const content = document.createElement("p");
-    content.textContent = note.content;
+    const content = document.createElement("div");
+    content.classList.add("note-content");
+    content.innerHTML = DOMPurify.sanitize(marked.parse(note.content || ""));
 
-    const devInfo = document.createElement("p");    // ОТЛАДКА !!!!!!!!!!!
-    devInfo.textContent = note.id;
+    //const devInfo = document.createElement("p");    // ОТЛАДКА !!!!!!!!!!!
+    //devInfo.textContent = note.id;
 
     // Нижняя панель: теги и категория
     const footer = document.createElement("div");
@@ -88,7 +94,7 @@ function renderNoteCard(note) {
 
     toolbar.append(editButton, deleteButton);
 
-    noteCard.append(title, content, devInfo, footer, toolbar);
+    noteCard.append(title, content, /*devInfo,*/ footer, toolbar);
 
     return noteCard;
 }
@@ -120,150 +126,132 @@ function renderNotes(notes) {
     notesContainer.appendChild(notesGrid);
 }
 
-function renderNoteForm() { // рендер формы добавления заметки простой
-    // контейнер модального окна
+function createEditorInstance(container, initialContent = "") {
+    return new Editor({
+        plugins: [codeSyntaxHighlight, colorSyntax],
+        el: container,
+        height: "100%",
+        theme: document.body.classList.contains("light-theme") ? "light" : "dark",
+        initialEditType: "markdown",
+        previewStyle: "vertical",
+        placeholder: "Содержание заметки",
+        initialValue: initialContent
+    });
+}
+
+function renderNoteForm() {
     const modal = document.createElement("div");
     modal.classList.add("note-modal");
 
-    // форма
     const form = document.createElement("div");
     form.classList.add("note-form");
 
-    // заголовок
     const title = document.createElement("h2");
-    title.textContent = "Новая заметка (простое тестовое окно)";
+    title.textContent = "Новая заметка";
 
-    // поле названия
     const titleInput = document.createElement("input");
     titleInput.classList.add("note-input");
     titleInput.type = "text";
     titleInput.placeholder = "Название заметки";
     titleInput.required = true;
 
-    // поле содержания
-    const contentInput = document.createElement("textarea");
-    contentInput.classList.add("note-textarea");
-    contentInput.placeholder = "Содержание заметки";
+    const editorContainer = document.createElement("div");
+    editorContainer.classList.add("note-editor-container");
 
-    // контейнер кнопок
     const buttons = document.createElement("div");
     buttons.classList.add("note-form-buttons");
 
-    // кнопка отмены
     const cancelButton = document.createElement("button");
     cancelButton.classList.add("note-cancel-button");
     cancelButton.textContent = "Отмена";
 
-    // кнопка создания
     const createButton = document.createElement("button");
     createButton.classList.add("note-create-button");
     createButton.textContent = "Создать";
 
-    // добавляем кнопки
     buttons.append(cancelButton, createButton);
-
-    // собираем форму
-    form.append(title, titleInput, contentInput, buttons);
+    form.append(title, titleInput, editorContainer, buttons);
     modal.appendChild(form);
 
-    // добавляем модальное окно на страницу
     document.body.appendChild(modal);
 
-    // отмена
-    cancelButton.addEventListener("click", function () {
+    const editor = createEditorInstance(editorContainer);
+    const closeModal = () => {
+        editor.destroy();
         modal.remove();
-    });
+    };
 
-    // создание заметки
+    cancelButton.addEventListener("click", closeModal);
     createButton.addEventListener("click", function () {
         const noteTitle = titleInput.value.trim();
-        const noteContent = contentInput.value.trim();
 
         if (!noteTitle) {
             titleInput.focus();
             return;
         }
 
-        addNote(noteTitle, noteContent);
-
-        modal.remove();
-
+        addNote(noteTitle, editor.getMarkdown());
+        closeModal();
         renderNotes(getNotes());
     });
 
     titleInput.focus();
 }
 
-function renderEditNoteForm(note) { // рендер формы редактирования заметки простой
-    // контейнер модального окна
+function renderEditNoteForm(note) {
     const modal = document.createElement("div");
     modal.classList.add("note-modal");
 
-    // форма
     const form = document.createElement("div");
     form.classList.add("note-form");
 
-    // заголовок
     const title = document.createElement("h2");
-    title.textContent = "Редактирование заметки (простое тестовое окно)";
+    title.textContent = "Редактирование заметки";
 
-    // поле названия
     const titleInput = document.createElement("input");
     titleInput.classList.add("note-input");
-    titleInput.value = note.title; // устанавливаем текущее название заметки
+    titleInput.value = note.title;
     titleInput.type = "text";
     titleInput.placeholder = "Название заметки";
     titleInput.required = true;
 
-    // поле содержания
-    const contentInput = document.createElement("textarea");
-    contentInput.value = note.content; // устанавливаем текущее содержание заметки
-    contentInput.classList.add("note-textarea");
-    contentInput.placeholder = "Содержание заметки";
+    const editorContainer = document.createElement("div");
+    editorContainer.classList.add("note-editor-container");
 
-    // контейнер кнопок
     const buttons = document.createElement("div");
     buttons.classList.add("note-form-buttons");
 
-    // кнопка отмены
     const cancelButton = document.createElement("button");
     cancelButton.classList.add("note-cancel-button");
     cancelButton.textContent = "Отмена";
 
-    // кнопка создания
     const editButton = document.createElement("button");
     editButton.classList.add("note-create-button");
-    editButton.textContent = "Редактировать";
+    editButton.textContent = "Сохранить";
 
-    // добавляем кнопки
     buttons.append(cancelButton, editButton);
-
-    // собираем форму
-    form.append(title, titleInput, contentInput, buttons);
+    form.append(title, titleInput, editorContainer, buttons);
     modal.appendChild(form);
 
-    // добавляем модальное окно на страницу
     document.body.appendChild(modal);
 
-    // отмена
-    cancelButton.addEventListener("click", function () {
+    const editor = createEditorInstance(editorContainer, note.content || "");
+    const closeModal = () => {
+        editor.destroy();
         modal.remove();
-    });
+    };
 
-    // редактирование заметки
+    cancelButton.addEventListener("click", closeModal);
     editButton.addEventListener("click", function () {
         const noteTitle = titleInput.value.trim();
-        const noteContent = contentInput.value.trim();
 
         if (!noteTitle) {
             titleInput.focus();
             return;
         }
 
-        editNote(note.id, noteTitle, noteContent);
-
-        modal.remove();
-
+        editNote(note.id, noteTitle, editor.getMarkdown());
+        closeModal();
         renderNotes(getNotes());
     });
 

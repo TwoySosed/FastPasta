@@ -14,6 +14,7 @@
     overflow: hidden;
     min-width: 90px;
     min-height: 150px;
+    max-height: 300px;
 }
 
 .note-card:hover {
@@ -25,10 +26,53 @@
     margin-bottom: 8px;
 }
 
-.note-card p {
+.note-card p,
+.note-content {
     color: var(--text-secondary);
     font-size: 14px;
     line-height: 1.4;
+}
+
+.note-content {
+    max-height: 7rem;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+.note-content h1,
+.note-content h2,
+.note-content h3,
+.note-content h4,
+.note-content h5,
+.note-content h6 {
+    margin: 0.25em 0;
+    font-size: 1em;
+}
+
+.note-content ul,
+.note-content ol {
+    margin: 0.35em 0;
+    padding-left: 1.25em;
+}
+
+.note-content pre {
+    max-width: 100%;
+    overflow: auto;
+    padding: 8px;
+    border-radius: 6px;
+    background: var(--page-bg);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.note-content code {
+    overflow-wrap: anywhere;
+}
+
+.note-content blockquote {
+    margin: 0.4em 0;
+    padding-left: 0.65em;
+    border-left: 3px solid var(--sidebar-border);
 }
 /* =========================
    ТЕГИ

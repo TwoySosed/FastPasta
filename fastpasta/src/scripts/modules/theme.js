@@ -17,6 +17,12 @@ export function setTheme(theme) {
     } else {
         document.body.classList.remove("light-theme");
     }
+    const prismTheme = document.getElementById("prism-theme");
+    if (prismTheme) {
+    prismTheme.href = theme === "light"
+        ? "vendor/prism-light.css"
+        : "vendor/prism-dark.css";
+}
 
     localStorage.setItem(STORAGE_KEY, getTheme());
     updateSelectedOption();
