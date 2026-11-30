@@ -17,11 +17,10 @@ jobs:
             name: Windows
           - platform: macos-latest
             name: macOS
-          # Intel-маки: собираем кросс-компиляцией на ARM-раннере
           - platform: macos-latest
             name: macOS-Intel
-            rust_targets: x86_64-app-darwin
-            args: --target x86_64-app-darwin
+            rust_targets: x86_64-apple-darwin
+            args: --target x86_64-apple-darwin
     runs-on: ${{ matrix.platform }}
     steps:
       - name: Checkout
