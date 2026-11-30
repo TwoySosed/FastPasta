@@ -17,7 +17,6 @@ await copyFile("node_modules/marked/LICENSE", `${outputDirectory}/vendor/marked.
 await copyFile("node_modules/dompurify/dist/purify.min.js", `${outputDirectory}/vendor/purify.min.js`);
 await copyFile("node_modules/dompurify/LICENSE", `${outputDirectory}/vendor/dompurify.LICENSE`);
 await copyFile("node_modules/dompurify/LICENSE-MPL", `${outputDirectory}/vendor/dompurify.LICENSE-MPL`);
-await copyFile("node_modules/@toast-ui/editor/node_modules/dompurify/LICENSE", `${outputDirectory}/vendor/toastui-editor-dompurify.LICENSE`);
 await copyFile("node_modules/prismjs/LICENSE", `${outputDirectory}/vendor/prismjs.LICENSE`);
 await copyFile("node_modules/tui-color-picker/LICENSE", `${outputDirectory}/vendor/tui-color-picker.LICENSE`);
 await copyFile("node_modules/prismjs/themes/prism.css", `${outputDirectory}/vendor/prism-light.css`);
