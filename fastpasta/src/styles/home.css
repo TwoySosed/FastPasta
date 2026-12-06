@@ -110,6 +110,18 @@
     margin-top: 5px;
 }
 
+/* выбор тегов и категории в форме */
+.note-form-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.note-form-toolbar .note-popup-categories {
+    right: auto;
+    left: 0;
+}
+
 /* общие стили кнопок */
 .note-cancel-button,
 .note-create-button {

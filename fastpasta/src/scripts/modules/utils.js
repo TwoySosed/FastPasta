@@ -37,3 +37,10 @@ export const tags = [
         color: "#f97316"
     }
 ];
+
+export const categories = [
+    "Без категории",
+    "Работа",
+    "Личное",
+    "Идеи"
+];
