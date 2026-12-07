@@ -1,7 +1,7 @@
 {
   "name": "fastpasta",
   "private": true,
-  "version": "1.0.0-1",
+  "version": "1.0.0-2",
   "description": "A cross-platform desktop app for notes, code snippets, ideas, and tasks.",
   "license": "GPL-3.0-only",
   "type": "module",
